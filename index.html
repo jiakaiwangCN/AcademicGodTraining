@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术修仙传</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景层 -->
+    <div class="background-layer">
+        <!-- 远山层 -->
+        <div class="mountains">
+            <div class="mountain mountain-1"></div>
+            <div class="mountain mountain-2"></div>
+            <div class="mountain mountain-3"></div>
+            <div class="mountain mountain-4"></div>
+        </div>
+        
+        <!-- 云雾层 -->
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+        </div>
+        
+        <!-- 灵力粒子 -->
+        <div class="energy-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+            <div class="particle particle-5"></div>
+            <div class="particle particle-6"></div>
+            <div class="particle particle-7"></div>
+        </div>
+    </div>
+    
+    <!-- 祥云装饰 -->
+    <div class="xiangyun xiangyun-1"></div>
+    <div class="xiangyun xiangyun-2"></div>
+    <div class="xiangyun xiangyun-3"></div>
+
+    <!-- 游戏主容器 -->
+    <div class="game-container">
+        <!-- 顶部标题栏 -->
+        <header class="game-header">
+            <h1 class="game-title">学术修仙传</h1>
+            <div class="game-date">修仙第 <span id="gameDay">1</span> 天</div>
+        </header>
+
+        <!-- 主内容区：三栏布局 -->
+        <div class="game-main">
+            <!-- 左侧：角色面板 -->
+            <div class="panel character-panel">
+                <div class="panel-title">角色</div>
+                <div class="avatar" id="avatar">🧑🎓</div>
+                <div class="realm-badge" id="realm">炼气期</div>
+                <div class="cultivation-info">
+                    <div class="info-item">
+                        <span class="info-label">道号</span>
+                        <span class="info-value">学术真人</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">山门</span>
+                        <span class="info-value">研究院</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">法号</span>
+                        <span class="info-value">悟道真君</span>
+                    </div>
+                </div>
+                <div class="exp-bar-container">
+                    <div class="exp-bar">
+                        <div class="exp-fill" id="expFill"></div>
+                    </div>
+                    <div class="exp-text" id="expText">修为：0 / 3000</div>
+                </div>
+            </div>
+
+            <!-- 中间区域 -->
+            <div class="main-center">
+                <!-- 仙道属性 -->
+                <div class="panel stats-panel">
+                    <div class="panel-title">仙道属性</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-icon">⚡</span>
+                            <span class="stat-name">灵力</span>
+                            <span class="stat-value" id="energy">100</span>
+                            <span class="stat-desc">科研精力</span>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill energy-fill"></div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">💎</span>
+                            <span class="stat-name">灵石</span>
+                            <span class="stat-value" id="funding">5000</span>
+                            <span class="stat-desc">科研经费</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">✨</span>
+                            <span class="stat-name">名气</span>
+                            <span class="stat-value" id="reputation">0</span>
+                            <span class="stat-desc">学术声望</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">💡</span>
+                            <span class="stat-name">悟性</span>
+                            <span class="stat-value" id="research">10</span>
+                            <span class="stat-desc">研究能力</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">📜</span>
+                            <span class="stat-name">文气</span>
+                            <span class="stat-value" id="writing">10</span>
+                            <span class="stat-desc">写作水平</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">🗣️</span>
+                            <span class="stat-name">口才</span>
+                            <span class="stat-value" id="speaking">10</span>
+                            <span class="stat-desc">演讲能力</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">🔗</span>
+                            <span class="stat-name">仙缘</span>
+                            <span class="stat-value" id="connections">0</span>
+                            <span class="stat-desc">人脉资源</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 修炼成果 -->
+                <div class="panel achievements-panel">
+                    <div class="panel-title">修炼成果</div>
+                    <div class="achievements-tabs">
+                        <button class="tab-btn active" onclick="showTab('papers')">📄 论著</button>
+                        <button class="tab-btn" onclick="showTab('drafts')">📝 草稿</button>
+                        <button class="tab-btn" onclick="showTab('submissions')">📤 投稿</button>
+                        <button class="tab-btn" onclick="showTab('funds')">💰 基金</button>
+                        <button class="tab-btn" onclick="showTab('patents')">⚙️ 法器</button>
+                        <button class="tab-btn" onclick="showTab('projects')">🔮 机缘</button>
+                        <button class="tab-btn" onclick="showTab('hats')">👑 封号</button>
+                        <button class="tab-btn" onclick="showTab('achievements')"> 成就</button>
+                        <button class="tab-btn" onclick="showTab('quests')"> 任务</button>
+                        <button class="tab-btn" onclick="showTab('direction')"> 研究方向</button>
+                        <button class="tab-btn" onclick="showTab('collab')">🤝 合作研究</button>
+                        <button class="tab-btn" onclick="showTab('artifact')">⚔️ 法器阁</button>
+                        <button class="tab-btn" onclick="showTab('conference')">🏛️ 学术会议</button>
+                    </div>
+                    <div class="tab-content" id="papers">
+                        <div class="list-container" id="papersList">
+                            <div class="empty-hint">暂无论著，开始修炼吧！</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="drafts" style="display: none;">
+                        <div class="list-container" id="draftsList">
+                            <div class="empty-hint">暂无草稿，撰写心得生成草稿后可投稿</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="submissions" style="display: none;">
+                        <div class="list-container" id="submissionsList">
+                            <div class="empty-hint">暂无投稿，选择草稿投稿后显示</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="funds" style="display: none;">
+                        <div class="list-container" id="fundsList">
+                            <div class="empty-hint">暂无基金，金丹期后可申报基金</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="patents" style="display: none;">
+                        <div class="list-container" id="patentsList">
+                            <div class="empty-hint">暂无法器</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="projects" style="display: none;">
+                        <div class="list-container" id="projectsList">
+                            <div class="empty-hint">暂无机缘</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="hats" style="display: none;">
+                        <div class="list-container" id="hatsList">
+                            <div class="empty-hint">暂无封号</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="achievements" style="display: none;">
+                        <div class="list-container" id="achievementsList">
+                            <div class="empty-hint">暂无成就，继续努力！</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="quests" style="display: none;">
+                        <div class="list-container" id="questsList">
+                            <div class="empty-hint">暂无任务，开始修炼解锁任务！</div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="direction" style="display: none;">
+                        <div id="directionPanel"></div>
+                    </div>
+                    <div class="tab-content" id="collab" style="display: none;">
+                        <div id="collabPanel"></div>
+                    </div>
+                    <div class="tab-content" id="artifact" style="display: none;">
+                        <div id="artifactPanel"></div>
+                    </div>
+                    <div class="tab-content" id="conference" style="display: none;">
+                        <div id="conferencePanel"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：修炼法门 -->
+            <div class="panel action-panel">
+                <div class="panel-title">修炼法门</div>
+                <div class="action-grid">
+                    <button class="action-btn" onclick="doAction('read')">
+                        <span class="action-icon">📚</span>
+                        <span class="action-name">研读秘籍</span>
+                        <span class="action-cost">灵力 -10</span>
+                    </button>
+                    <button class="action-btn" onclick="doAction('experiment')">
+                        <span class="action-icon">⚗️</span>
+                        <span class="action-name">修炼功法</span>
+                        <span class="action-cost">灵力 -25</span>
+                    </button>
+                    <button class="action-btn" onclick="doAction('write')">
+                        <span class="action-icon">✍️</span>
+                        <span class="action-name">撰写心得</span>
+                        <span class="action-cost">灵力 -35</span>
+                    </button>
+                    <button class="action-btn" onclick="doAction('submit')">
+                        <span class="action-icon">📤</span>
+                        <span class="action-name">发表论道</span>
+                        <span class="action-cost">灵力 -0</span>
+                    </button>
+                    <button class="action-btn" onclick="doAction('applyProject')">
+                        <span class="action-icon">🔮</span>
+                        <span class="action-name">寻求机缘</span>
+                        <span class="action-cost">灵力 -50</span>
+                    </button>
+                    <button class="action-btn" onclick="doAction('conference')">
+                        <span class="action-icon">🏛️</span>
+                        <span class="action-name">仙门大会</span>
+                        <span class="action-cost">灵力 -60 灵石 -2000</span>
+                    </button>
+                    <button class="action-btn" id="mentorBtn" onclick="doAction('mentor')">
+                        <span class="action-icon">👨‍🏫</span>
+                        <span class="action-name">收徒传功</span>
+                        <span class="action-cost">灵力 -20</span>
+                    </button>
+                    <button class="action-btn" id="hatBtn" onclick="doAction('applyHat')">
+                        <span class="action-icon"></span>
+                        <span class="action-name">争夺封号</span>
+                        <span class="action-cost">灵力 -80</span>
+                    </button>
+                    <button class="action-btn" id="fundBtn" onclick="doAction('applyFund')">
+                        <span class="action-icon"></span>
+                        <span class="action-name">申报基金</span>
+                        <span class="action-cost">灵力 -100 灵石 -5000</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部控制区 -->
+        <div class="game-footer">
+            <div class="message-panel" id="messagePanel">
+                <div class="message" id="message">🏮 欢迎来到学术仙山！开始你的修仙之旅吧！</div>
+            </div>
+            <div class="control-panel">
+                <button class="control-btn" onclick="advanceDay()">🌄 下一天</button>
+                <button class="control-btn" onclick="openMeditationModal()">🧘 闭关精进</button>
+                <button class="control-btn" onclick="openSaveModal()"> 保存修为</button>
+                <button class="control-btn" onclick="openLoadModal()"> 再续前缘</button>
+                <button class="control-btn" onclick="exportSaveFile()">📥 导出存档</button>
+                <button class="control-btn" onclick="triggerImportSave()">📤 导入存档</button>
+                <button class="control-btn" onclick="resetGame()">🔄 重入轮回</button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importSaveFile(event)">
+        </div>
+
+        <!-- 事件弹窗 -->
+        <div class="modal" id="eventModal">
+            <div class="modal-content">
+                <div class="modal-title" id="eventTitle"> 奇遇事件</div>
+                <div class="modal-body" id="eventBody"></div>
+                <button class="modal-btn" onclick="closeModal()">知晓</button>
+            </div>
+        </div>
+
+        <!-- 渡劫弹窗 -->
+        <div class="modal" id="tribulationModal">
+            <div class="modal-content tribulation">
+                <div class="modal-title">⚡ 渡劫飞升 ⚡</div>
+                <div class="modal-body" id="tribulationBody"></div>
+                <button class="modal-btn tribulation-btn" onclick="tribulate()">️ 引动天劫</button>
+            </div>
+        </div>
+
+        <!-- 存档管理弹窗 -->
+        <div class="modal" id="saveModal">
+            <div class="modal-content save-modal">
+                <div class="modal-title">💾 存档管理</div>
+                <div class="modal-body">
+                    <div class="save-input-group">
+                        <input type="text" id="saveNameInput" placeholder="输入存档名称..." maxlength="20">
+                        <button class="modal-btn save-action-btn" onclick="saveGameWithInput()">保存</button>
+                    </div>
+                    <div class="save-list" id="saveList"></div>
+                </div>
+                <button class="modal-btn" onclick="closeSaveModal()">关闭</button>
+            </div>
+        </div>
+
+        <!-- 加载存档弹窗 -->
+        <div class="modal" id="loadModal">
+            <div class="modal-content load-modal">
+                <div class="modal-title">📂 再续前缘</div>
+                <div class="modal-body">
+                    <div class="save-list" id="loadList"></div>
+                </div>
+                <button class="modal-btn" onclick="closeLoadModal()">关闭</button>
+            </div>
+        </div>
+
+        <!-- 闭关精进弹窗 -->
+        <div class="modal" id="meditationModal">
+            <div class="modal-content meditation-modal">
+                <div class="modal-title">🧘 闭关精进</div>
+                <div class="modal-body">
+                    <div class="meditation-info">
+                        <p>选择闭关天数，期间将全身心投入修炼，效率提升 20%！</p>
+                        <p>闭关期间会自动处理到期审稿和触发随机事件。</p>
+                    </div>
+                    <div class="meditation-input">
+                        <label for="meditationDays">闭关天数：</label>
+                        <input type="number" id="meditationDays" min="1" max="30" value="7">
+                        <span class="input-hint">（1-30 天）</span>
+                    </div>
+                    <div class="meditation-preview" id="meditationPreview">
+                        <!-- 预览信息将由 JS 动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn" onclick="closeMeditationModal()">取消</button>
+                    <button class="modal-btn meditation-btn" onclick="startMeditation()">开始闭关</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
